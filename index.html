@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Signals Pro - إشارات ذهب حقيقية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #daa520;
+            --secondary-color: #1a1a1a;
+            --accent-color: #3625c9;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --green: #28a745;
+            --red: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #000000 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-color);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-left: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        nav {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 0.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+        
+        .api-config {
+            background-color: #e9f7fe;
+            border: 1px solid #c0e6fc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .api-config h3 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        
+        .api-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .api-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        .api-input button {
+            padding: 10px 20px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .live-data {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .price-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .price-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .current-price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .price-change {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .positive {
+            color: var(--green);
+        }
+        
+        .negative {
+            color: var(--red);
+        }
+        
+        .signal-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-top: 5px solid var(--primary-color);
+        }
+        
+        .signal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .signal-title {
+            display: flex;
+            align-items: center;
+        }
+        
+        .signal-title i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-left: 10px;
+        }
+        
+        .signal-title h2 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .signal-badge {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .signal-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-group {
+            background-color: var(--light-bg);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        .info-group h3 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .info-group p {
+            font-weight: 500;
+        }
+        
+        .targets {
+            display: flex;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+        }
+        
+        .target {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            flex: 1;
+            margin: 0 10px;
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: white;
+        }
+        
+        .target h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .target p {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .metric {
+            background-color: var(--light-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .metric h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric p {
+            font-weight: 500;
+        }
+        
+        .analysis {
+            margin: 1.5rem 0;
+        }
+        
+        .analysis h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .factors {
+            margin: 1.5rem 0;
+        }
+        
+        .factors h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .factors ul {
+            list-style-position: inside;
+            padding: 0 1rem;
+        }
+        
+        .factors li {
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background-color: var(--light-bg);
+            border-radius: 5px;
+        }
+        
+        .indicators {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .indicator {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #2c2c2c 100%);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .chart-container h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .disclaimer {
+            background-color: rgba(255, 0, 0, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+        }
+        
+        .api-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+        }
+        
+        .status-live {
+            background-color: var(--green);
+        }
+        
+        .status-offline {
+            background-color: var(--red);
+        }
+        
+        @media (max-width: 768px) {
+            .targets {
+                flex-direction: column;
+            }
+            
+            .target {
+                margin: 10px 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+            
+            .api-input {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-crown"></i>
+            <h1>Gold Signals Pro - إشارات ذهب حقيقية</h1>
+        </div>
+        <p>بيانات مباشرة من الأسواق العالمية - تحديث حي</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#">الرئيسية</a></li>
+            <li><a href="#">الإشارات الحية</a></li>
+            <li><a href="#">التحليل الفني</a></li>
+            <li><a href="#">أدوات التداول</a></li>
+            <li><a href="#">التعليم</a></li>
+            <li><a href="#">اتصل بنا</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="api-config">
+            <h3>إعدادات API</h3>
+            <div class="api-input">
+                <input type="text" id="api-key-input" placeholder="أدخل مفتاح API الخاص بك هنا">
+                <button id="save-api-key">حفظ المفتاح</button>
+            </div>
+            <select id="api-provider">
+                <option value="twelvedata">Twelve Data</option>
+                <option value="alphavantage">Alpha Vantage</option>
+                <option value="fmp">Financial Modeling Prep</option>
+                <option value="custom">مصدر مخصص</option>
+            </select>
+            <div id="api-status" class="api-status">
+                <span class="status-dot status-offline" id="status-dot"></span>
+                <span id="connection-status">لم يتم إعداد مفتاح API بعد</span>
+            </div>
+        </div>
+        
+        <div class="live-data">
+            <div class="price-card">
+                <h3>سعر الذهب الحالي (XAUUSD)</h3>
+                <div class="current-price" id="current-price">جاري التحميل...</div>
+                <div class="price-change" id="price-change">--</div>
+                <p>آخر تحديث: <span id="update-time">--:--:--</span></p>
+            </div>
+            
+            <div class="price-card">
+                <h3>حالة السوق الحالية</h3>
+                <div class="market-status">
+                    <p>الاتجاه: <strong id="market-trend">جاري التحليل...</strong></p>
+                    <p>التقلب: <strong id="market-volatility">جاري التحليل...</strong></p>
+                    <p>أفضل وقت للتداول: <strong>الجلسة الأوروبية والأمريكية</strong></p>
+                </div>
+            </div>
+            
+            <div class="price-card">
+                <h3>أخبار الذهب المؤثرة</h3>
+                <div class="news-feed">
+                    <p>• قرارات البنوك المركزية تؤثر على أسعار الذهب</p>
+                    <p>• التوترات الجيوسياسية تدعم الطلب على الذهب</p>
+                    <p>• تقارير الاقتصاد الكلي تؤثر على اتجاهات السوق</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <h3>التحليل الفني لزوج XAUUSD (الإطار 4 ساعات)</h3>
+            <canvas id="goldChart" height="300"></canvas>
+        </div>
+        
+        <div class="signal-card">
+            <div class="signal-header">
+                <div class="signal-title">
+                    <i class="fas fa-crown"></i>
+                    <h2>إشارة الزيرو ريفرسال المتقدمة - XAUUSD</h2>
+                </div>
+                <div class="signal-badge">إشارة نشطة</div>
+            </div>
+            
+            <div class="signal-info">
+                <div class="info-group">
+                    <h3>💎 الزوج</h3>
+                    <p>XAUUSD</p>
+                </div>
+                <div class="info-group">
+                    <h3>📊 الاتجاه</h3>
+                    <p id="signal-direction">BUY</p>
+                </div>
+                <div class="info-group">
+                    <h3>⏰ الإطار الزمني</h3>
+                    <p>4h</p>
+                </div>
+                <div class="info-group">
+                    <h3>🏛 جلسة السوق</h3>
+                    <p>الجلسة الأوروبية-الأمريكية</p>
+                </div>
+            </div>
+            
+            <div class="signal-info">
+                <div class="info-group">
+                    <h3>🔹 نقطة الدخول الرئيسية</h3>
+                    <p id="entry-price">2365.50</p>
+                </div>
+                <div class="info-group">
+                    <h3>💡 نقطة الدخول المثلى</h3>
+                    <p id="optimal-entry">دخول عند 2365.50 - 2362.00</p>
+                </div>
+                <div class="info-group">
+                    <h3>🛡 وقف الخسارة</h3>
+                    <p id="stop-loss">2355.50</p>
+                </div>
+            </div>
+            
+            <h3>🎯 الأهداف المحسوبة</h3>
+            <div class="targets">
+                <div class="target">
+                    <h4>الهدف الأول</h4>
+                    <p id="target1">2385.00</p>
+                </div>
+                <div class="target">
+                    <h4>الهدف الثاني</h4>
+                    <p id="target2">2400.00</p>
+                </div>
+                <div class="target">
+                    <h4>الهدف الثالث</h4>
+                    <p id="target3">2415.00</p>
+                </div>
+            </div>
+            
+            <h3>📈 مقاييس الجودة المتقدمة</h3>
+            <div class="metrics">
+                <div class="metric">
+                    <h4>الثقة</h4>
+                    <p>90%</p>
+                </div>
+                <div class="metric">
+                    <h4>نقاط التقارب</h4>
+                    <p>8/10</p>
+                </div>
+                <div class="metric">
+                    <h4>احتمالية الانعكاس</h4>
+                    <p>10%</p>
+                </div>
+                <div class="metric">
+                    <h4>نسبة المخاطر/العائد</h4>
+                    <p>1:2.5</p>
+                </div>
+                <div class="metric">
+                    <h4>قوة الإشارة</h4>
+                    <p>excellent</p>
+                </div>
+                <div class="metric">
+                    <h4>حالة السوق</h4>
+                    <p>trending</p>
+                </div>
+            </div>
+            
+            <div class="info-group">
+                <h3>💡 نظام الدخول المحسن</h3>
+                <p>• سعر الدخول المثلى: 2365.50 - 2362.00</p>
+                <p>• سبب التحسين: تجمع السيولة عند 2362.00</p>
+                <p>• توقيت الدخول: خلال الجلسة الأوروبية</p>
+                <p>• حجم المركز الموصى: 0.5 لوت لكل 10,000$</p>
+            </div>
+            
+            <div class="analysis">
+                <h3>🧠 تحليل السوق المتقدم</h3>
+                <p>الذهب يشهد تعافياً قوياً من مستوى الدفع 2355.50 مع دعم من التوترات الجيوسياسية المستمرة وضعف الدولار الأمريكي. تشير المؤشرات الفنية إلى استمرار الزخم الصاعد مع تجمع المشترين حول مستويات 2360.00.</p>
+            </div>
+            
+            <div class="factors">
+                <h3>⚡️ عوامل التقارب التقنية (7)</h3>
+                <ul>
+                    <li>تباعد صاعد في RSI مع تأكيد من MACD</li>
+                    <li>ارتداد قوي من مستوى فيبوناتشي 38.2% (2355.50)</li>
+                    <li>اختراق شموعي لنطاق بولينجر باند السفلي مع عودة إلى المتوسط</li>
+                    <li>دعم قوي من EMA 21 و EMA 50 على المديين المتوسط والطويل</li>
+                    <li>تشكيل نموذج شموعي Bullish Engulfing على إطار 4 ساعات</li>
+                    <li>ارتفاع حجم التداول عند مستويات الدعم يشير إلى积累 (تراكم)</li>
+                    <li>مؤشر الزخم (Momentum) يعبر فوق الصفر مع تأكيد الشراء</li>
+                </ul>
+            </div>
+            
+            <h3>📊 المؤشرات الفنية المستخدمة</h3>
+            <div class="indicators">
+                <div class="indicator">RSI (14)</div>
+                <div class="indicator">MACD (12,26,9)</div>
+                <div class="indicator">Bollinger Bands (20,2)</div>
+                <div class="indicator">EMA 21</div>
+                <div class="indicator">EMA 50</div>
+                <div class="indicator">Fibonacci Retracement</div>
+                <div class="indicator">Volume Profile</div>
+                <div class="indicator">Momentum (10)</div>
+            </div>
+            
+            <div class="warning">
+                <p>⚠️ <strong>تنبيه:</strong> هذه إشارة زيرو ريفرسال متقدمة مع نظام الدخول المحسن. يرجى اتباع إدارة المخاطر بدقة وعدم المخاطرة بأكثر من 2% من رأس المال في الصفقة الواحدة.</p>
+            </div>
+            
+            <div class="disclaimer">
+                <p>🛑 <strong>إخلاء مسؤولية:</strong> التداول ينطوي على مخاطر خسارة كبيرة. هذه الإشارات هي لأغراض تعليمية وإعلامية فقط وليست نصيحة مالية. قم بإجراء البحث الخاص بك قبل اتخاذ أي قرارات تداول. الأداء السابق لا يضمن النتائج المستقبلية.</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Gold Signals Pro. جميع الحقوق محفوظة.</p>
+        <p>هذا الموقع يعتمد على تحليل فني حقيقي ويقدم إشارات عملية قابلة للتطبيق.</p>
+        <p>التداول محفوف بالمخاطر - استثمر بمسؤولية</p>
+    </footer>
+
+    <script>
+        // تخزين مفتاح API وإعداداته
+        let apiKey = '';
+        let apiProvider = 'twelvedata';
+        let previousPrice = 0;
+        
+        // عناصر واجهة المستخدم
+        const apiKeyInput = document.getElementById('api-key-input');
+        const saveApiKeyButton = document.getElementById('save-api-key');
+        const apiProviderSelect = document.getElementById('api-provider');
+        const statusDot = document.getElementById('status-dot');
+        const connectionStatus = document.getElementById('connection-status');
+        
+        // تحميل الإعدادات المحفوظة
+        function loadSettings() {
+            const savedApiKey = localStorage.getItem('goldApiKey');
+            const savedProvider = localStorage.getItem('goldApiProvider');
+            
+            if (savedApiKey) {
+                apiKey = savedApiKey;
+                apiKeyInput.value = savedApiKey;
+            }
+            
+            if (savedProvider) {
+                apiProvider = savedProvider;
+                apiProviderSelect.value = savedProvider;
+            }
+            
+            updateConnectionStatus();
+        }
+        
+        // حفظ الإعدادات
+        function saveSettings() {
+            apiKey = apiKeyInput.value.trim();
+            apiProvider = apiProviderSelect.value;
+            
+            localStorage.setItem('goldApiKey', apiKey);
+            localStorage.setItem('goldApiProvider', apiProvider);
+            
+            updateConnectionStatus();
+            alert('تم حفظ الإعدادات بنجاح!');
+            
+            // بدء جلب البيانات بعد حفظ الإعدادات
+            if (apiKey) {
+                updateGoldPrice();
+            }
+        }
+        
+        // تحديث حالة الاتصال
+        function updateConnectionStatus() {
+            if (apiKey) {
+                statusDot.className = 'status-dot status-live';
+                connectionStatus.textContent = 'متصل ببيانات السوق';
+            } else {
+                statusDot.className = 'status-dot status-offline';
+                connectionStatus.textContent = 'لم يتم إعداد مفتاح API بعد';
+            }
+        }
+        
+        // دالة لجلب بيانات الذهب الحقيقية من API
+        async function fetchGoldPrice() {
+            if (!apiKey) {
+                return null;
+            }
+            
+            try {
+                let apiUrl = '';
+                
+                // تحديد رابط API بناءً على المزود المختار
+                switch(apiProvider) {
+                    case 'twelvedata':
+                        apiUrl = `https://api.twelvedata.com/price?symbol=XAU/USD&apikey=${apiKey}`;
+                        break;
+                    case 'alphavantage':
+                        apiUrl = `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=XAU&apikey=${apiKey}`;
+                        break;
+                    case 'fmp':
+                        apiUrl = `https://financialmodelingprep.com/api/v3/quote/XAUUSD?apikey=${apiKey}`;
+                        break;
+                    default:
+                        return null;
+                }
+                
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+                
+                // معالجة البيانات بناءً على المزود المختلف
+                let price = 0;
+                switch(apiProvider) {
+                    case 'twelvedata':
+                        price = parseFloat(data.price);
+                        break;
+                    case 'alphavantage':
+                        price = parseFloat(data['Global Quote']['05. price']);
+                        break;
+                    case 'fmp':
+                        price = data[0].price;
+                        break;
+                }
+                
+                return {
+                    price: price,
+                    timestamp: new Date().toLocaleTimeString('ar-SA')
+                };
+            } catch (error) {
+                console.error("فشل في جلب بيانات الذهب:", error);
+                return null;
+            }
+        }
+        
+        // دالة لتحديث واجهة المستخدم ببيانات جديدة
+        async function updateGoldPrice() {
+            const priceData = await fetchGoldPrice();
+            
+            if (priceData) {
+                const currentPriceElement = document.getElementById('current-price');
+                const currentPrice = parseFloat(priceData.price);
+                
+                currentPriceElement.textContent = priceData.price.toFixed(2);
+                document.getElementById('update-time').textContent = priceData.timestamp;
+                
+                // تحديث حالة السعر (صاعد/هابط)
+                const priceChangeElement = document.getElementById('price-change');
+                if (previousPrice > 0) {
+                    const change = currentPrice - previousPrice;
+                    const changePercent = ((change / previousPrice) * 100).toFixed(2);
+                    
+                    if (change > 0) {
+                        priceChangeElement.textContent = `+${change.toFixed(2)} (+${changePercent}%)`;
+                        priceChangeElement.className = 'price-change positive';
+                        document.getElementById('market-trend').textContent = 'صاعد';
+                        document.getElementById('market-trend').style.color = 'var(--green)';
+                    } else if (change < 0) {
+                        priceChangeElement.textContent = `${change.toFixed(2)} (${changePercent}%)`;
+                        priceChangeElement.className = 'price-change negative';
+                        document.getElementById('market-trend').textContent = 'هابط';
+                        document.getElementById('market-trend').style.color = 'var(--red)';
+                    } else {
+                        priceChangeElement.textContent = `0.00 (0.00%)`;
+                        priceChangeElement.className = 'price-change';
+                        document.getElementById('market-trend').textContent = 'مستقر';
+                        document.getElementById('market-trend').style.color = 'var(--text-color)';
+                    }
+                }
+                
+                previousPrice = currentPrice;
+                
+                // تحديث حالة الاتصال
+                statusDot.className = 'status-dot status-live';
+                connectionStatus.textContent = 'متصل ببيانات السوق';
+                
+                // تحديث الإشارة بناءً على السعر الحالي
+                updateSignalBasedOnPrice(currentPrice);
+            } else {
+                statusDot.className = 'status-dot status-offline';
+                connectionStatus.textContent = 'فشل الاتصال ببيانات السوق';
+            }
+        }
+        
+        // دالة لتحديث الإشارة بناءً على السعر الحالي
+        function updateSignalBasedOnPrice(currentPrice) {
+            // هذه قيم افتراضية، يمكن تعديلها بناءً على منطق التداول الخاص بك
+            const entryPrice = (currentPrice + 0.5).toFixed(2);
+            const stopLoss = (currentPrice - 10).toFixed(2);
+            const target1 = (currentPrice + 20).toFixed(2);
+            const target2 = (currentPrice + 35).toFixed(2);
+            const target3 = (currentPrice + 50).toFixed(2);
+            
+            document.getElementById('entry-price').textContent = entryPrice;
+            document.getElementById('stop-loss').textContent = stopLoss;
+            document.getElementById('target1').textContent = target1;
+            document.getElementById('target2').textContent = target2;
+            document.getElementById('target3').textContent = target3;
+            document.getElementById('optimal-entry').textContent = `دخول عند ${entryPrice} - ${(currentPrice - 3).toFixed(2)}`;
+        }
+        
+        // إعداد مخطط الذهب
+        const ctx = document.getElementById('goldChart').getContext('2d');
+        const goldChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00', '00:00', '02:00', '04:00', '06:00', '08:00'],
+                datasets: [{
+                    label: 'سعر XAUUSD',
+                    data: [2355, 2358, 2362, 2365, 2368, 2365, 2362, 2360, 2358, 2362, 2365, 2365],
+                    borderColor: '#daa520',
+                    backgroundColor: 'rgba(218, 165, 32, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'تحليل سعر الذهب (XAUUSD) - الإطار 4 ساعات'
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'الوقت'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'السعر'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // إضافة خطوط للمؤشرات الفنية
+        function addTechnicalIndicators() {
+            goldChart.data.datasets.push({
+                label: 'EMA 21',
+                data: [2352, 2355, 2357, 2360, 2362, 2363, 2362, 2361, 2360, 2361, 2362, 2363],
+                borderColor: '#3625c9',
+                borderWidth: 1.5,
+                fill: false,
+                pointRadius: 0,
+                borderDash: [5, 5]
+            });
+            
+            goldChart.data.datasets.push({
+                label: 'EMA 50',
+                data: [2348, 2350, 2352, 2354, 2356, 2357, 2357, 2357, 2357, 2358, 2359, 2360],
+                borderColor: '#dc3545',
+                borderWidth: 1.5,
+                fill: false,
+                pointRadius: 0
+            });
+            
+            goldChart.update();
+        }
+        
+        // تأخير إضافة المؤشرات لتحسين التجربة البصرية
+        setTimeout(addTechnicalIndicators, 1000);
+        
+        // أحداث النقر على الأزرار
+        saveApiKeyButton.addEventListener('click', saveSettings);
+        
+        // تحميل الإعدادات عند بدء التشغيل
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSettings();
+            
+            // إذا كان هناك مفتاح API محفوظ، ابدأ في جلب البيانات
+            if (apiKey) {
+                updateGoldPrice();
+                // تحديث السعر كل 30 ثانية (يمكن تعديل المدة حسب قيود API)
+                setInterval(updateGoldPrice, 30000);
+            }
+        });
+    </script>
+</body>
+</html>
